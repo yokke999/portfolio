@@ -4,23 +4,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>李威廉 | 作品集</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+  /* === 得意黑 Smiley Sans (self-hosted via CDN) === */
+  @font-face {
+    font-family: 'Smiley Sans';
+    src: url('https://cdn.jsdelivr.net/gh/atelier-anchor/smiley-sans@v2.0.1/dist/woff2/smiley-sans-vf.woff2') format('woff2');
+    font-weight: 300 900;
+    font-display: swap;
+  }
+
+  /* === Cassette Futurism CRT Scanlines === */
+  @keyframes scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100vh); }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.97; }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(2px, -1px); }
+    60% { transform: translate(-1px, 1px); }
+    80% { transform: translate(1px, -2px); }
+    100% { transform: translate(0); }
+  }
+  @keyframes cassette-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+
   body {
-    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
-    background: #f8f8f8;
-    color: #1a1a2e;
+    font-family: 'Smiley Sans', 'Inter', -apple-system, sans-serif;
+    background: #0a0a0a;
+    color: #f0f0f0;
     line-height: 1.8;
+    animation: flicker 0.15s infinite;
+    overflow-x: hidden;
   }
 
-  /* Nav */
+  /* === Scanline overlay === */
+  body::after {
+    content: '';
+    position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+    background: rgba(255,255,255,0.04);
+    z-index: 9999;
+    pointer-events: none;
+    animation: scanline 6s linear infinite;
+  }
+
+  /* === CRT subtle overlay === */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent, transparent 2px,
+      rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+    );
+    z-index: 9998;
+    pointer-events: none;
+  }
+
+  /* === Grid background === */
+  .bg-grid {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
+    pointer-events: none;
+  }
+
   nav {
     position: fixed; top: 0; width: 100%; z-index: 100;
-    backdrop-filter: blur(12px); background: rgba(248,248,248,0.88);
-    border-bottom: 1px solid #eee;
+    backdrop-filter: blur(16px);
+    background: rgba(10,10,10,0.88);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
     padding: 0 24px;
   }
   nav .inner {
@@ -28,137 +102,258 @@
     display: flex; justify-content: space-between; align-items: center;
     height: 56px;
   }
-  nav .logo { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.3px; }
-  nav .links { display: flex; gap: 24px; }
+  nav .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: 1px; color: #fff; }
+  nav .links { display: flex; gap: 20px; }
   nav a {
-    text-decoration: none; color: #666; font-size: .85rem; font-weight: 500;
-    transition: color .2s;
+    text-decoration: none; color: rgba(255,255,255,0.5);
+    font-size: .8rem; font-weight: 500;
+    transition: color .3s, text-shadow .3s;
+    letter-spacing: 0.5px;
   }
-  nav a:hover { color: #1a1a2e; }
+  nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 12px rgba(0,240,255,0.4);
+  }
 
-  section { max-width: 1100px; margin: 0 auto; padding: 100px 24px; }
+  section { max-width: 1100px; margin: 0 auto; padding: 120px 24px; }
 
-  /* Hero */
-  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 60px; }
+  /* === Hero === */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding-top: 60px; position: relative;
+  }
   .hero .tag {
-    display: inline-block; background: #1a1a2e; color: #fff;
-    padding: 4px 14px; border-radius: 20px; font-size: .75rem; font-weight: 500;
-    margin-bottom: 20px; letter-spacing: 1px;
+    display: inline-block;
+    border: 1px solid rgba(0,240,255,0.3);
+    color: #00f0ff; padding: 4px 14px;
+    font-size: .7rem; font-weight: 500; letter-spacing: 2px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    animation: glow-pulse 2s ease-in-out infinite;
   }
   .hero h1 {
-    font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900;
-    letter-spacing: -2px; line-height: 1.1;
-    margin-bottom: 12px;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800; letter-spacing: -2px; line-height: 1.05;
+    margin-bottom: 16px;
   }
-  .hero h1 .light { color: #aaa; font-weight: 300; }
+  .hero h1 .light { color: rgba(255,255,255,0.25); font-weight: 300; }
   .hero .sub {
-    font-size: 1.15rem; color: #888; max-width: 540px;
-    margin-bottom: 16px; font-weight: 300;
+    font-size: 1.05rem; color: rgba(255,255,255,0.4);
+    max-width: 520px; margin-bottom: 12px; font-weight: 300;
+    letter-spacing: 0.3px;
   }
   .hero .meta {
-    display: flex; gap: 24px; flex-wrap: wrap;
-    font-size: .9rem; color: #999; margin-bottom: 36px;
+    display: flex; gap: 20px; flex-wrap: wrap;
+    font-size: .82rem; color: rgba(255,255,255,0.25);
+    margin-bottom: 40px;
   }
   .hero .cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: #1a1a2e; color: #fff; text-decoration: none;
-    padding: 12px 32px; border-radius: 30px; font-weight: 600; font-size: .9rem;
-    transition: transform .2s, box-shadow .2s;
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; text-decoration: none;
+    padding: 12px 32px;
+    font-weight: 500; font-size: .85rem; letter-spacing: 1px;
+    transition: all .3s;
+    position: relative; overflow: hidden;
   }
-  .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .hero .cta:hover {
+    border-color: #00f0ff;
+    box-shadow: 0 0 24px rgba(0,240,255,0.15), inset 0 0 24px rgba(0,240,255,0.05);
+    transform: translateY(-2px);
+  }
+  .hero .cta::after {
+    content: '→'; margin-left: 4px;
+    transition: transform .3s;
+  }
+  .hero .cta:hover::after { transform: translateX(4px); }
 
-  /* Section titles */
-  .section-num { font-size: .75rem; color: #bbb; letter-spacing: 2px; font-weight: 500; margin-bottom: 4px; }
+  /* === Cassette decoration === */
+  .cassette-deco {
+    position: absolute; right: 40px; bottom: 80px;
+    width: 120px; height: 80px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.3;
+  }
+  .cassette-deco .circle {
+    width: 32px; height: 32px;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    border-top-color: rgba(0,240,255,0.3);
+    animation: cassette-spin 4s linear infinite;
+  }
+  .cassette-deco .circle2 {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    border-bottom-color: rgba(255,0,255,0.2);
+    animation: cassette-spin 3s linear infinite reverse;
+    margin-left: -12px;
+  }
+
+  /* === Section Titles === */
+  .section-num {
+    font-size: .7rem; color: rgba(255,255,255,0.15);
+    letter-spacing: 3px; font-weight: 400; margin-bottom: 6px;
+    font-family: 'Inter', monospace;
+  }
   .section-title {
-    font-size: 2rem; font-weight: 700; margin-bottom: 6px;
+    font-size: 2.2rem; font-weight: 700; margin-bottom: 4px;
     letter-spacing: -1px;
   }
-  .section-sub { color: #999; font-size: .95rem; margin-bottom: 48px; }
+  .section-sub {
+    color: rgba(255,255,255,0.25); font-size: .85rem;
+    margin-bottom: 48px; letter-spacing: 1px;
+  }
+  .section-title .accent { color: #00f0ff; }
 
-  /* About */
+  /* === About === */
   .about-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
   }
-  .about-grid .left p { color: #555; font-size: 1rem; margin-bottom: 16px; }
-  .about-grid .right { display: flex; flex-direction: column; gap: 12px; }
-  .info-row { display: flex; gap: 12px; font-size: .9rem; }
-  .info-row .label { color: #999; min-width: 70px; font-weight: 500; }
-  .info-row .value { color: #444; }
-  .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .about-grid p {
+    color: rgba(255,255,255,0.55);
+    font-size: .95rem; margin-bottom: 16px;
+    line-height: 1.9;
+  }
+  .about-grid .right { display: flex; flex-direction: column; gap: 10px; }
+  .info-row { display: flex; gap: 12px; font-size: .85rem; }
+  .info-row .label { color: rgba(255,255,255,0.3); min-width: 70px; font-weight: 500; }
+  .info-row .value { color: rgba(255,255,255,0.6); }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .skills-tags span {
-    background: #fff; border: 1px solid #e8e8e8; border-radius: 16px;
-    padding: 4px 14px; font-size: .8rem; color: #555;
-    transition: background .2s, color .2s;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 4px 14px; font-size: .75rem; color: rgba(255,255,255,0.4);
+    transition: all .3s;
   }
-  .skills-tags span:hover { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+  .skills-tags span:hover {
+    border-color: rgba(0,240,255,0.3);
+    color: #00f0ff;
+    box-shadow: 0 0 12px rgba(0,240,255,0.08);
+  }
 
-  /* Section intro */
-  .part-intro { font-size: .95rem; color: #888; max-width: 600px; margin-bottom: 32px; line-height: 1.7; }
+  /* === Part intro === */
+  .part-intro {
+    font-size: .9rem; color: rgba(255,255,255,0.3);
+    max-width: 600px; margin-bottom: 36px; line-height: 1.8;
+  }
 
-  /* Project cards */
-  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  /* === Cards === */
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
   .card {
-    background: #fff; border: 1px solid #eee; border-radius: 14px;
-    overflow: hidden; transition: transform .25s, box-shadow .25s;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    transition: all .35s;
+    position: relative; overflow: hidden;
   }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.06); }
+  .card::before {
+    content: '';
+    position: absolute; top: -1px; left: -1px; right: -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.2), transparent);
+    opacity: 0; transition: opacity .4s;
+  }
+  .card:hover {
+    border-color: rgba(0,240,255,0.15);
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.04);
+  }
+  .card:hover::before { opacity: 1; }
   .card .thumb {
-    aspect-ratio: 16/10; background: #f0f0f0;
+    aspect-ratio: 16/10;
     display: flex; align-items: center; justify-content: center;
     font-size: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    position: relative;
   }
-  .card .body { padding: 18px 20px; }
-  .card .body h3 { font-size: 1rem; margin-bottom: 4px; }
-  .card .body p { font-size: .82rem; color: #888; margin-bottom: 10px; line-height: 1.5; }
+  .card .body { padding: 20px; }
+  .card .body h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+  .card .body p { font-size: .8rem; color: rgba(255,255,255,0.35); margin-bottom: 12px; line-height: 1.6; }
   .card .body .tags { display: flex; flex-wrap: wrap; gap: 5px; }
   .card .body .tags span {
-    background: #f5f5f5; border-radius: 10px;
-    padding: 2px 10px; font-size: .72rem; color: #777;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2px 10px; font-size: .68rem; color: rgba(255,255,255,0.25);
+  }
+  .card .body .tags span:hover {
+    border-color: rgba(0,240,255,0.2);
+    color: rgba(0,240,255,0.6);
   }
 
-  /* Workflow AI section - highlight */
+  /* === Workflow Section (Dark highlight) === */
   .workflow-section {
-    background: #1a1a2e; color: #fff; border-radius: 16px;
-    padding: 48px; margin-top: 32px;
+    border: 1px solid rgba(0,240,255,0.08);
+    background: rgba(0,240,255,0.02);
+    padding: 48px; position: relative;
+    margin-top: 24px;
   }
-  .workflow-section h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
-  .workflow-section p { color: #aaa; font-size: .9rem; line-height: 1.7; margin-bottom: 20px; max-width: 700px; }
-  .workflow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .workflow-section::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.15), transparent);
+  }
+  .workflow-section h3 {
+    font-size: 1.2rem; font-weight: 700; margin-bottom: 12px;
+  }
+  .workflow-section > p {
+    color: rgba(255,255,255,0.3); font-size: .85rem;
+    margin-bottom: 28px; max-width: 700px;
+  }
+  .workflow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .wf-item {
-    background: rgba(255,255,255,.06); border-radius: 12px; padding: 20px;
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 20px;
+    transition: all .3s;
   }
-  .wf-item .emoji { font-size: 1.5rem; margin-bottom: 8px; }
-  .wf-item h4 { font-size: .95rem; font-weight: 600; margin-bottom: 4px; }
-  .wf-item p { font-size: .8rem; color: #888; margin-bottom: 0; }
+  .wf-item:hover {
+    border-color: rgba(0,240,255,0.1);
+    background: rgba(0,240,255,0.02);
+  }
+  .wf-item .emoji { font-size: 1.3rem; margin-bottom: 6px; }
+  .wf-item h4 { font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+  .wf-item p { font-size: .78rem; color: rgba(255,255,255,0.3); margin-bottom: 0; }
 
-  /* Contact */
-  .contact { text-align: center; }
-  .contact .social { display: flex; justify-content: center; gap: 20px; margin-top: 24px; }
+  /* === Contact === */
+  .contact { text-align: center; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 80px; }
+  .contact .social { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
   .contact .social a {
     display: flex; align-items: center; justify-content: center;
-    width: 48px; height: 48px; border-radius: 50%;
-    background: #fff; border: 1px solid #eee;
-    text-decoration: none; font-size: 1.3rem; color: #444;
-    transition: background .2s, transform .2s;
+    width: 48px; height: 48px;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none; font-size: 1.2rem;
+    transition: all .3s;
   }
-  .contact .social a:hover { background: #1a1a2e; color: #fff; transform: translateY(-3px); }
+  .contact .social a:hover {
+    border-color: rgba(0,240,255,0.3);
+    box-shadow: 0 0 16px rgba(0,240,255,0.08);
+    transform: translateY(-3px);
+  }
 
   footer {
-    text-align: center; padding: 32px 24px;
-    color: #ccc; font-size: .8rem;
-    border-top: 1px solid #eee;
+    text-align: center; padding: 40px 24px;
+    color: rgba(255,255,255,0.1); font-size: .75rem;
+    letter-spacing: 2px;
   }
 
+  /* === Scroll animation === */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
   @media (max-width: 640px) {
-    nav .links { gap: 12px; }
-    nav a { font-size: .75rem; }
+    nav .links { gap: 10px; }
+    nav a { font-size: .7rem; }
     .about-grid { grid-template-columns: 1fr; }
     .workflow-grid { grid-template-columns: 1fr; }
-    .workflow-section { padding: 28px; }
+    .workflow-section { padding: 24px; }
+    .cassette-deco { display: none; }
   }
 </style>
 </head>
 <body>
+
+<div class="bg-grid"></div>
 
 <nav>
   <div class="inner">
@@ -184,17 +379,22 @@
     <span>🎬 2023-2027</span>
     <span>🇭🇰 香港</span>
   </div>
-  <a href="#part1" class="cta">看作品 ↓</a>
+  <a href="#part1" class="cta">看作品</a>
+  <div class="cassette-deco">
+    <div class="circle"></div>
+    <div class="circle2"></div>
+  </div>
 </section>
 
 <!-- ===== ABOUT ===== -->
-<section id="about">
+<section id="about" class="fade-in">
+  <p class="section-num">/ ABOUT</p>
   <h2 class="section-title">关于</h2>
   <p class="section-sub">创作者 · 探索者 · 连接者</p>
   <div class="about-grid">
-    <div class="left">
+    <div>
       <p>热爱逛市集，对手作、文创、美食摊位及「摆摊文化」有浓厚兴趣，擅长从消费者视角发现市集的亮点与改善空间。</p>
-      <p>具备卓越的跨团队沟通与资源协调能力，擅长在复杂环境中凝聚共识、高效协同。审美素养深厚，常年吸收国内外富有审美的内容，善于运用前沿工具与全网资源持续拓展视野。</p>
+      <p>具备优秀的跨团队沟通与协作能力，审美素养深厚，常年吸收国内外富有审美的内容，善于运用前沿工具与全网资源拓展视野。</p>
       <p>精通新媒体内容生产全流程，从策划、拍摄到后期剪辑，独立完成。致力于将 AI 技术融入创作工作流，实现高效精准的执行力。</p>
       <div class="skills-tags">
         <span>Pr</span><span>AE</span><span>剪映</span><span>摄影</span>
@@ -204,19 +404,19 @@
     </div>
     <div class="right">
       <div class="info-row"><span class="label">学校</span><span class="value">华侨大学 · 新闻传播学（广告学）</span></div>
-      <div class="info-row"><span class="label">专业排名</span><span class="value">前 20%</span></div>
-      <div class="info-row"><span class="label">荣誉</span><span class="value">「同行新时代共创新未来」港澳台学生征文一等奖</span></div>
-      <div class="info-row"><span class="label">语言</span><span class="value">普通话（精通）· 粤语（基础）· 英语（基础）</span></div>
+      <div class="info-row"><span class="label">排名</span><span class="value">前 20%</span></div>
+      <div class="info-row"><span class="label">荣誉</span><span class="value">港澳台学生征文一等奖</span></div>
+      <div class="info-row"><span class="label">语言</span><span class="value">普通话 · 粤语 · 英语</span></div>
       <div class="info-row"><span class="label">邮箱</span><span class="value">1498622494@qq.com</span></div>
       <div class="info-row"><span class="label">手机</span><span class="value">13712115380</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===== PART 1: 影像叙事 ===== -->
-<section id="part1">
-  <div class="section-num">PART 01</div>
-  <h2 class="section-title">影像叙事</h2>
+<!-- ===== PART 1 ===== -->
+<section id="part1" class="fade-in">
+  <p class="section-num">/ PART 01</p>
+  <h2 class="section-title"><span class="accent">■</span> 影像叙事</h2>
   <p class="section-sub">Video · Film · Motion</p>
   <p class="part-intro">从拍摄到后期，用画面讲故事。精通 Premiere Pro、After Effects、剪映等工具，独立完成视频内容的全流程制作。</p>
   <div class="projects">
@@ -224,7 +424,7 @@
       <div class="thumb">🎬</div>
       <div class="body">
         <h3>短片《巷弄》</h3>
-        <p>独立策划、拍摄与剪辑的 3 分钟纪实短片，记录香港老街的日常与温度。</p>
+        <p>独立策划、拍摄与剪辑的纪实短片，记录香港老街的日常与温度。</p>
         <div class="tags"><span>Pr</span><span>拍摄</span><span>纪实</span></div>
       </div>
     </div>
@@ -232,7 +432,7 @@
       <div class="thumb">🎞️</div>
       <div class="body">
         <h3>品牌宣传片</h3>
-        <p>为校园文创品牌制作 60s 宣传片，负责从分镜到后期调色的全流程。</p>
+        <p>为校园文创品牌制作宣传片，负责从分镜到后期调色的全流程。</p>
         <div class="tags"><span>AE</span><span>剪映</span><span>调色</span></div>
       </div>
     </div>
@@ -247,10 +447,10 @@
   </div>
 </section>
 
-<!-- ===== PART 2: 摄影 ===== -->
-<section id="part2">
-  <div class="section-num">PART 02</div>
-  <h2 class="section-title">瞬间定格</h2>
+<!-- ===== PART 2 ===== -->
+<section id="part2" class="fade-in">
+  <p class="section-num">/ PART 02</p>
+  <h2 class="section-title"><span class="accent">■</span> 瞬间定格</h2>
   <p class="section-sub">Photography · Street · Portrait</p>
   <p class="part-intro">用镜头捕捉市井烟火与人文温度。擅长街拍、纪实与氛围感人像，注重光影与情绪的融合。</p>
   <div class="projects">
@@ -281,10 +481,10 @@
   </div>
 </section>
 
-<!-- ===== PART 3: AI 探索 ===== -->
-<section id="part3">
-  <div class="section-num">PART 03</div>
-  <h2 class="section-title">AI 探索</h2>
+<!-- ===== PART 3 ===== -->
+<section id="part3" class="fade-in">
+  <p class="section-num">/ PART 03</p>
+  <h2 class="section-title"><span class="accent">■</span> AI 探索</h2>
   <p class="section-sub">AI Art · Prompt Engineering · Gen AI</p>
   <p class="part-intro">拥抱 AI 作为创作伙伴，探索生成式 AI 在视觉创作中的可能性。从 AI 影像到提示词工程，持续拓展创作的边界。</p>
   <div class="projects">
@@ -292,7 +492,7 @@
       <div class="thumb">🤖</div>
       <div class="body">
         <h3>AI 短片实验</h3>
-        <p>使用 AI 视频生成工具（Kling / Vidu）创作 5s 情绪短片，探索前苏联美学与有限色盘。</p>
+        <p>使用 AI 视频生成工具创作情绪短片，探索前苏联美学与有限色盘。</p>
         <div class="tags"><span>AI 视频</span><span>Kling</span><span>Prompt</span></div>
       </div>
     </div>
@@ -300,8 +500,8 @@
       <div class="thumb">🎨</div>
       <div class="body">
         <h3>AI 影像生成</h3>
-        <p>使用 Stable Diffusion / Flux 模型生成电影感画面，探索岩井俊二风格的青绿色调与低饱和美学。</p>
-        <div class="tags"><span>Stable Diffusion</span><span>Flux</span><span>有限色盘</span></div>
+        <p>使用 Stable Diffusion 生成电影感画面，探索岩井俊二风格的青绿色调。</p>
+        <div class="tags"><span>Stable Diffusion</span><span>有限色盘</span></div>
       </div>
     </div>
     <div class="card">
@@ -315,10 +515,10 @@
   </div>
 </section>
 
-<!-- ===== PART 4: AI 融入工作流 ===== -->
-<section id="part4">
-  <div class="section-num">PART 04</div>
-  <h2 class="section-title">AI × 工作流</h2>
+<!-- ===== PART 4 ===== -->
+<section id="part4" class="fade-in">
+  <p class="section-num">/ PART 04</p>
+  <h2 class="section-title"><span class="accent">■</span> AI × 工作流</h2>
   <p class="section-sub">AI-Driven Workflow · Automation · Efficiency</p>
   <p class="part-intro">不只是用 AI 生成内容，更将 AI 深度嵌入创作与工作的每一个环节，实现从想法到落地的效率飞跃。</p>
 
@@ -329,44 +529,64 @@
       <div class="wf-item">
         <div class="emoji">🧠</div>
         <h4>AI 辅助策划</h4>
-        <p>用 ChatGPT / Grok 进行选题 brainstorm、脚本撰写、创意扩散，快速收敛方向。</p>
+        <p>用 ChatGPT / Grok 进行选题 brainstorm、脚本撰写、创意扩散。</p>
       </div>
       <div class="wf-item">
         <div class="emoji">🎬</div>
         <h4>AI 辅助影像</h4>
-        <p>用 AI 生成分镜参考图、辅助调色方案建议、自动生成字幕与关键词标签。</p>
+        <p>用 AI 生成分镜参考图、辅助调色方案、自动生成字幕。</p>
       </div>
       <div class="wf-item">
         <div class="emoji">⚡</div>
         <h4>自动化处理</h4>
-        <p>利用 AI 工具批量处理图片调色、视频粗剪、素材归档，大幅减少重复劳动。</p>
+        <p>利用 AI 工具批量处理图片调色、素材归档，减少重复劳动。</p>
       </div>
       <div class="wf-item">
         <div class="emoji">🔄</div>
         <h4>迭代优化</h4>
-        <p>通过 AI 分析数据反馈，优化内容策略，形成「创作 → 反馈 → 迭代」的闭环。</p>
+        <p>通过 AI 分析数据反馈，优化内容策略，形成创作闭环。</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== CONTACT ===== -->
-<section id="contact" class="contact">
+<section id="contact" class="contact fade-in">
+  <p class="section-num">/ CONTACT</p>
   <h2 class="section-title">联系我</h2>
   <p class="section-sub">一起聊聊创作与可能</p>
-  <p style="color:#888; font-size:.9rem;">如果你也对市集、影像、AI 创作感兴趣，欢迎联系</p>
+  <p style="color:rgba(255,255,255,0.3); font-size:.85rem;">如果你也对市集、影像、AI 创作感兴趣，欢迎联系</p>
   <div class="social">
     <a href="mailto:1498622494@qq.com" title="邮箱">✉️</a>
     <a href="#" title="微信">💬</a>
     <a href="#" title="小红书">📕</a>
     <a href="#" title="Instagram">📷</a>
   </div>
-  <p style="margin-top:24px; font-size:.85rem; color:#aaa;">📞 13712115380</p>
+  <p style="margin-top:20px; font-size:.8rem; color:rgba(255,255,255,0.15);">📞 13712115380</p>
 </section>
 
 <footer>
   ✦ 用心创作，市集见 ✦
 </footer>
+
+<script>
+// Scroll fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Glitch effect on hero title hover
+document.querySelector('.hero h1')?.addEventListener('mouseenter', function() {
+  this.style.animation = 'glitch 0.3s ease';
+  setTimeout(() => this.style.animation = '', 300);
+});
+</script>
 
 </body>
 </html>
