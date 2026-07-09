@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人作品集</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #fafafa;
+    color: #1a1a2e;
+    line-height: 1.7;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    backdrop-filter: blur(12px); background: rgba(250,250,250,0.85);
+    border-bottom: 1px solid #eee;
+    padding: 0 24px;
+  }
+  nav .inner {
+    max-width: 1000px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    height: 60px;
+  }
+  nav .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.5px; }
+  nav .links { display: flex; gap: 28px; }
+  nav a {
+    text-decoration: none; color: #555; font-size: .9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  nav a:hover { color: #1a1a2e; }
+
+  /* Sections */
+  section { max-width: 1000px; margin: 0 auto; padding: 100px 24px; }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 60px; }
+  .hero .tag {
+    display: inline-block; background: #1a1a2e; color: #fff;
+    padding: 4px 14px; border-radius: 20px; font-size: .8rem; font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800;
+    letter-spacing: -2px; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: #888; }
+  .hero p {
+    font-size: 1.15rem; color: #666; max-width: 540px;
+    margin-bottom: 36px;
+  }
+  .hero .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1a1a2e; color: #fff; text-decoration: none;
+    padding: 12px 32px; border-radius: 30px; font-weight: 600;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+
+  /* Section titles */
+  .section-title {
+    font-size: 2rem; font-weight: 700; margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .section-sub { color: #888; font-size: .95rem; margin-bottom: 48px; }
+
+  /* About */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  }
+  .about-grid p { color: #555; font-size: 1.05rem; }
+  .about-grid .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card {
+    background: #fff; border: 1px solid #eee; border-radius: 12px;
+    padding: 20px; text-align: center; transition: transform .2s;
+  }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-card .num { font-size: 1.8rem; font-weight: 700; }
+  .stat-card .label { font-size: .8rem; color: #888; margin-top: 4px; }
+
+  /* Skills */
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .skills span {
+    background: #fff; border: 1px solid #eee; border-radius: 20px;
+    padding: 6px 18px; font-size: .85rem; font-weight: 500; color: #444;
+    transition: background .2s, color .2s;
+  }
+  .skills span:hover { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+
+  /* Projects */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: #fff; border: 1px solid #eee; border-radius: 16px;
+    overflow: hidden; transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+  .project-card .thumb {
+    aspect-ratio: 16/9; background: #f0f0f0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .project-card .body { padding: 20px; }
+  .project-card .body h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .project-card .body p { font-size: .85rem; color: #777; margin-bottom: 12px; }
+  .project-card .body .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-card .body .tags span {
+    background: #f5f5f5; border-radius: 12px;
+    padding: 2px 10px; font-size: .75rem; color: #666;
+  }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact .social {
+    display: flex; justify-content: center; gap: 16px; margin-top: 24px;
+  }
+  .contact .social a {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #fff; border: 1px solid #eee;
+    text-decoration: none; font-size: 1.3rem;
+    transition: background .2s, transform .2s;
+  }
+  .contact .social a:hover { background: #1a1a2e; color: #fff; transform: translateY(-3px); }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 32px 24px;
+    color: #aaa; font-size: .85rem;
+    border-top: 1px solid #eee;
+  }
+
+  @media (max-width: 640px) {
+    nav .links { gap: 16px; }
+    nav a { font-size: .8rem; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="logo">✦</div>
+    <div class="links">
+      <a href="#about">关于</a>
+      <a href="#work">作品</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="tag">✦ 创作者 / 设计师</div>
+  <h1>把想法<br>变成<span>作品</span></h1>
+  <p>热爱市集文化与手作温度，用设计连接人与事物。专注于品牌视觉、文创设计与前端开发。</p>
+  <a href="#work" class="cta">看作品 →</a>
+</section>
+
+<section id="about">
+  <h2 class="section-title">关于我</h2>
+  <p class="section-sub">用好奇心探索世界的设计师</p>
+  <div class="about-grid">
+    <div>
+      <p>热衷于逛市集，对手作、文创、美食摊位及「摆摊文化」有浓厚兴趣，擅长从消费者视角发现市集的亮点与改善空间。</p>
+      <p style="margin-top:16px">相信好的设计藏在生活细节里——一杯手冲咖啡的包装、一个摊位招牌的字体、一张明信片的触感，都是灵感的来源。</p>
+      <div class="skills">
+        <span>品牌设计</span><span>文创策划</span><span>前端开发</span>
+        <span>UI/UX</span><span>插画</span><span>摄影</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><div class="num">5+</div><div class="label">年经验</div></div>
+      <div class="stat-card"><div class="num">30+</div><div class="label">项目</div></div>
+      <div class="stat-card"><div class="num">12</div><div class="label">市集合作</div></div>
+      <div class="stat-card"><div class="num">100%</div><div class="label">热爱</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2 class="section-title">作品</h2>
+  <p class="section-sub">每个项目都是一段故事</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="thumb">🎨</div>
+      <div class="body">
+        <h3>巷弄市集品牌重塑</h3>
+        <p>为本地手作市集打造全新视觉识别系统，包括 logo、海报、摊位设计。</p>
+        <div class="tags"><span>品牌设计</span><span>市集</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="thumb">📸</div>
+      <div class="body">
+        <h3>《摆摊人》摄影集</h3>
+        <p>记录 12 位摊主的故事与手艺，用镜头捕捉市集背后的温度与人情。</p>
+        <div class="tags"><span>摄影</span><span>文创</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="thumb">🌿</div>
+      <div class="body">
+        <h3>植感·手作品牌</h3>
+        <p>从命名、包装到线上店铺，为植物染手作品牌提供全案设计。</p>
+        <div class="tags"><span>品牌全案</span><span>包装</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="thumb">📱</div>
+      <div class="body">
+        <h3>市集地图 App</h3>
+        <p>一款帮助用户发现身边好市集的移动端界面设计，已上线原型。</p>
+        <div class="tags"><span>UI/UX</span><span>App</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="thumb">✂️</div>
+      <div class="body">
+        <h3>纸·日常 明信片系列</h3>
+        <p>原创插画明信片，以城市街角的日常为灵感，在 5 个市集寄售。</p>
+        <div class="tags"><span>插画</span><span>纸品</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="thumb">🍵</div>
+      <div class="body">
+        <h3>茶档 · 快闪店策划</h3>
+        <p>从空间布置到视觉物料，为本土茶饮品牌打造为期两周的快闪店体验。</p>
+        <div class="tags"><span>策展</span><span>空间</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title">联系我</h2>
+  <p class="section-sub">一起聊聊创作与可能</p>
+  <p style="color:#666">如果你也对市集、手作、文创感兴趣，欢迎联系我 :)</p>
+  <div class="social">
+    <a href="#" title="微信">💬</a>
+    <a href="#" title="小红书">📕</a>
+    <a href="#" title="Instagram">📷</a>
+    <a href="#" title="邮箱">✉️</a>
+  </div>
+</section>
+
+<footer>
+  ✦ 用心创作，市集见 ✦
+</footer>
+
+</body>
+</html>
